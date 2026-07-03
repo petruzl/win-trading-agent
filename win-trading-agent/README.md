@@ -25,6 +25,29 @@ Before you begin, ensure you have:
 - **agents-cli**: Agents CLI - Install with `uv tool install google-agents-cli`
 - **Google Cloud SDK**: For GCP services - [Install](https://cloud.google.com/sdk/docs/install)
 
+## Configuration (.env)
+
+To connect to a demo or live MetaTrader 5 account (instead of utilizing the simulated offline price generator fallback), create a `.env` file in the root directory of the project and populate it with your credentials:
+
+```env
+MT5_LOGIN=12345678      # Your MetaTrader 5 account number (must be an integer)
+MT5_PASSWORD=YourPassword # Your MetaTrader 5 account password
+MT5_SERVER=Broker-Server # Your MetaTrader 5 broker server name (e.g. "MetaQuotes-Demo")
+```
+
+If these environment variables are not set (or if MetaTrader 5 is not running/installed on your system), the agent automatically falls back to generating simulated price data.
+
+## Running the Local Server
+
+You can launch the FastAPI development server and dashboard using `uv run`:
+
+```bash
+uv run uvicorn app.fast_api_app:app --reload --host 127.0.0.1 --port 8000
+```
+
+Once running, you can access:
+- **Interactive Dashboard**: [http://127.0.0.1:8000/dashboard](http://127.0.0.1:8000/dashboard) to view real-time proposed signals and MT5 connection status.
+- **FastAPI OpenAPI Docs**: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
 
 ## Quick Start
 
@@ -40,7 +63,7 @@ Install required packages:
 agents-cli install
 ```
 
-Test the agent with a local web server:
+Test the agent with the playground interface:
 
 ```bash
 agents-cli playground

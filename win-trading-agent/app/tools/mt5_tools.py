@@ -43,7 +43,22 @@ def get_mt5_candles_and_levels(asset: str, timeframe_minutes: int) -> Dict[str, 
 
     if MT5_AVAILABLE:
         try:
-            if mt5.initialize():
+            import os
+            login_env = os.getenv("MT5_LOGIN")
+            password = os.getenv("MT5_PASSWORD", "")
+            server = os.getenv("MT5_SERVER", "")
+
+            init_success = False
+            if login_env:
+                try:
+                    login = int(login_env)
+                    init_success = mt5.initialize(login=login, password=password, server=server)
+                except ValueError:
+                    error_msg = "MT5_LOGIN environment variable must be a valid integer."
+            else:
+                init_success = mt5.initialize()
+
+            if init_success:
                 # Check if asset exists
                 symbol_info = mt5.symbol_info(asset)
                 if symbol_info is None:

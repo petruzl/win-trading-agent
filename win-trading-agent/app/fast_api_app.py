@@ -111,7 +111,21 @@ def get_mt5_status():
     details = "Using simulated Price Action data generator."
     mode = "Simulator Mode"
     try:
-        if mt5.initialize():
+        login_env = os.getenv("MT5_LOGIN")
+        password = os.getenv("MT5_PASSWORD", "")
+        server = os.getenv("MT5_SERVER", "")
+
+        init_success = False
+        if login_env:
+            try:
+                login = int(login_env)
+                init_success = mt5.initialize(login=login, password=password, server=server)
+            except ValueError:
+                details = "MT5_LOGIN environment variable must be a valid integer."
+        else:
+            init_success = mt5.initialize()
+
+        if init_success:
             terminal_info = mt5.terminal_info()
             mt5.shutdown()
             if terminal_info is not None:
@@ -790,7 +804,7 @@ def serve_dashboard():
                 
                 const data = await response.json();
                 if (data.status === 'success') {
-                    showToast(\`Signal successfully \${decision}!\`);
+                    showToast(`Signal successfully ${decision}!`);
                     renderSignalCard(data.signal);
                 } else {
                     showToast('Failed to record decision.', 'error');
